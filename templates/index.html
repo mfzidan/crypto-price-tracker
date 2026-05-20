@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- auto refresh -->
+    <meta http-equiv="refresh" content="5">
+
+    <title>Crypto Tracker</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <h1>🚀 Crypto Price Tracker</h1>
+
+        <p class="subtitle">
+            Real-time cryptocurrency market data using Hyperliquid API
+        </p>
+
+        <!-- INFO BAR -->
+        <div class="info-bar">
+
+            <span id="clock"></span>
+
+            <span>• Auto refresh every 5 seconds</span>
+
+        </div>
+
+        <!-- ANNOUNCEMENT -->
+        <div class="announcement">
+
+            <p>
+                📢 Supported coins:
+                BTC, ETH, SOL, DOGE, XRP, SUI, BNB
+            </p>
+
+            <p>
+                Example input:
+                Bitcoin / Ethereum / Solana 
+            </p>
+
+        </div>
+
+        <!-- SEARCH FORM -->
+        <form method="GET" class="search-form">
+
+            <input
+                type="text"
+                name="coin"
+                placeholder="Search cryptocurrency..."
+                class="search-box"
+            >
+
+            <button type="submit" class="search-btn">
+                Search
+            </button>
+
+        </form>
+
+        <!-- PRICE CARD -->
+        <div class="card">
+
+            <h2>{{ coin }}</h2>
+
+            <p class="price">${{ price }}</p>
+
+        </div>
+
+
+        <!-- API INFO -->
+        <div class="bottom-info">
+
+            <p>{{ api_status }}</p>
+
+            <p>API Response Time: {{ response_time }} ms</p>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function updateClock() {
+
+            const now = new Date();
+
+            const hours = String(now.getHours()).padStart(2, '0');
+
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+
+            const time =
+                hours + ":" +
+                minutes + ":" +
+                seconds;
+
+            document.getElementById("clock").innerHTML =
+                "⏰ " + time;
+        }
+
+        setInterval(updateClock, 1000);
+
+        updateClock();
+
+    </script>
+
+</body>
+
+</html>
